@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>AnyTone QB-62HL | Battery Information (EU 2023/1542)</title>
+    <style>
+        :root {
+            --bg-canvas: #f8fafc;
+            --card-bg: #ffffff;
+            --text-main: #0f172a;
+            --text-muted: #64748b;
+            --border-light: #e2e8f0;
+            --brand-blue: #2563eb;
+            --brand-blue-light: #eff6ff;
+            --brand-blue-border: #bfdbfe;
+            --brand-blue-dark: #1e40af;
+            --amber-bg: #fffbeb;
+            --amber-border: #fde68a;
+            --amber-text: #92400e;
+        }
+
+        html, body {
+            width: 100%;
+            margin: 0;
+            padding: 0;
+            overflow-x: hidden;
+            -webkit-text-size-adjust: 100%;
+            box-sizing: border-box;
+        }
+
+        * {
+            box-sizing: border-box;
+            -webkit-font-smoothing: antialiased;
+            font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-canvas);
+            color: var(--text-main);
+            padding: 32px 16px 56px 16px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 24px;
+            width: 100%;
+            max-width: 520px;
+        }
+
+        .brand-logo {
+            width: 84px;
+            height: 84px;
+            object-fit: cover;
+            border-radius: 20px;
+            margin-bottom: 14px;
+            box-shadow: 0 10px 24px -4px rgba(37, 99, 235, 0.22);
+            border: 1px solid rgba(37, 99, 235, 0.15);
+        }
+
+        .badge-verified {
+            display: inline-block;
+            font-size: 11px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.06em;
+            color: var(--brand-blue-dark);
+            background-color: var(--brand-blue-light);
+            border: 1px solid var(--brand-blue-border);
+            padding: 4px 12px;
+            border-radius: 999px;
+            margin-bottom: 10px;
+        }
+
+        .header h1 {
+            font-size: 26px;
+            font-weight: 800;
+            margin: 0 0 6px 0;
+            letter-spacing: -0.02em;
+            color: var(--text-main);
+        }
+
+        .header p {
+            font-size: 14px;
+            color: var(--text-muted);
+            margin: 0;
+            font-weight: 500;
+        }
+
+        .spec-card {
+            width: 100%;
+            max-width: 520px;
+            background: var(--card-bg);
+            border-radius: 22px;
+            padding: 24px 20px;
+            border: 1px solid var(--border-light);
+            box-shadow: 0 14px 32px -12px rgba(15, 23, 42, 0.06);
+        }
+
+        .kpi-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 10px;
+            margin-bottom: 26px;
+        }
+
+        .kpi-box {
+            background-color: var(--brand-blue-light);
+            border: 1px solid var(--brand-blue-border);
+            border-radius: 14px;
+            padding: 14px 6px;
+            text-align: center;
+        }
+
+        .kpi-value {
+            font-size: 18px;
+            font-weight: 800;
+            color: var(--brand-blue);
+            margin-bottom: 4px;
+            letter-spacing: -0.02em;
+        }
+
+        .kpi-label {
+            font-size: 10.5px;
+            font-weight: 700;
+            color: var(--brand-blue-dark);
+            text-transform: uppercase;
+            letter-spacing: 0.03em;
+        }
+
+        .section-title {
+            font-size: 12px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.06em;
+            color: var(--text-muted);
+            margin: 0 0 10px 0;
+            padding-bottom: 8px;
+            border-bottom: 1px solid var(--border-light);
+        }
+
+        .spec-list {
+            width: 100%;
+            border-collapse: collapse;
+            margin-bottom: 24px;
+        }
+
+        .spec-list tr {
+            border-bottom: 1px solid #f1f5f9;
+        }
+
+        .spec-list tr:last-child {
+            border-bottom: none;
+        }
+
+        .spec-list td {
+            padding: 12px 4px;
+            font-size: 13.5px;
+            line-height: 1.5;
+            vertical-align: top;
+        }
+
+        .spec-name {
+            color: var(--text-muted);
+            font-weight: 500;
+            width: 42%;
+        }
+
+        .spec-val {
+            color: var(--text-main);
+            font-weight: 600;
+            text-align: right;
+            width: 58%;
+        }
+
+        .factory-box {
+            background-color: #f8fafc;
+            border: 1px solid var(--border-light);
+            border-radius: 14px;
+            padding: 14px 16px;
+            margin-bottom: 20px;
+        }
+
+        .factory-item {
+            margin-bottom: 10px;
+        }
+
+        .factory-item:last-child {
+            margin-bottom: 0;
+        }
+
+        .factory-label {
+            font-size: 11.5px;
+            font-weight: 600;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 0.03em;
+            margin-bottom: 3px;
+        }
+
+        .factory-text {
+            font-size: 13.5px;
+            font-weight: 600;
+            color: var(--text-main);
+            line-height: 1.45;
+        }
+
+        .safety-box {
+            background-color: var(--amber-bg);
+            border: 1px solid var(--amber-border);
+            border-radius: 14px;
+            padding: 14px 16px;
+            font-size: 12.5px;
+            color: var(--amber-text);
+            line-height: 1.6;
+        }
+
+        .safety-box strong {
+            display: block;
+            font-size: 13px;
+            margin-bottom: 4px;
+        }
+
+        .footer {
+            margin-top: 24px;
+            text-align: center;
+            font-size: 12px;
+            color: #94a3b8;
+            line-height: 1.6;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="header">
+        <img src="logo.png" alt="AnyTone Logo" class="brand-logo" onerror="this.style.display='none'">
+        <div><span class="badge-verified">Standard: EU 2023/1542</span></div>
+        <h1>Model: QB-62HL</h1>
+        <p>Portable Lithium-Ion Battery</p>
+    </div>
+
+    <div class="spec-card">
+        <div class="kpi-grid">
+            <div class="kpi-box">
+                <div class="kpi-value">11.1V</div>
+                <div class="kpi-label">Nominal Voltage</div>
+            </div>
+            <div class="kpi-box">
+                <div class="kpi-value">2800mAh</div>
+                <div class="kpi-label">Capacity</div>
+            </div>
+            <div class="kpi-box">
+                <div class="kpi-value">180g</div>
+                <div class="kpi-label">Weight</div>
+            </div>
+        </div>
+
+        <h2 class="section-title">Battery Specifications</h2>
+        <table class="spec-list">
+            <tr>
+                <td class="spec-name">Model</td>
+                <td class="spec-val">QB-62HL</td>
+            </tr>
+            <tr>
+                <td class="spec-name">Category</td>
+                <td class="spec-val">Portable Lithium-Ion Battery</td>
+            </tr>
+            <tr>
+                <td class="spec-name">Chemistry</td>
+                <td class="spec-val">LiCoO2</td>
+            </tr>
+            <tr>
+                <td class="spec-name">Nominal Voltage (V)</td>
+                <td class="spec-val">11.1V</td>
+            </tr>
+            <tr>
+                <td class="spec-name">Capacity (mAh)</td>
+                <td class="spec-val">2800mAh</td>
+            </tr>
+            <tr>
+                <td class="spec-name">Weight (g)</td>
+                <td class="spec-val">180g</td>
+            </tr>
+            <tr>
+                <td class="spec-name">Standards</td>
+                <td class="spec-val">EU 2023/1542</td>
+            </tr>
+            <tr>
+                <td class="spec-name">Critical Raw Materials</td>
+                <td class="spec-val">LiCoO2, Graphite, Copper, Lithium, Aluminum, Nickel</td>
+            </tr>
+            <tr>
+                <td class="spec-name">Extinguishing Agent</td>
+                <td class="spec-val">Water-based fire extinguisher</td>
+            </tr>
+        </table>
+
+        <h2 class="section-title">Manufacturer Information</h2>
+        <div class="factory-box">
+            <div class="factory-item">
+                <div class="factory-label">Factory</div>
+                <div class="factory-text">Qixiang Electron Science & Technology Co., Ltd.</div>
+            </div>
+            <div class="factory-item">
+                <div class="factory-label">Factory Address</div>
+                <div class="factory-text">Qixiang Building, Tangxi Industrial Zone, Luojiang District, Quanzhou 362011, Fujian, China</div>
+            </div>
+        </div>
+
+        <div class="safety-box">
+            <strong>⚠️ Fire & Safety Notice</strong>
+            • Recommended Extinguishing Agent: <strong>Water-based fire extinguisher</strong>.<br>
+            • Do not short-circuit, crush, puncture, or disassemble the battery pack.<br>
+            • Do not expose to fire or excessive heat.
+        </div>
+    </div>
+
+    <div class="footer">
+        Compliant with Regulation (EU) 2023/1542<br>
+        &copy; 2026 AnyTone Official. All Rights Reserved.
+    </div>
+
+</body>
+</html>
